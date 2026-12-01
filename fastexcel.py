@@ -17,7 +17,7 @@ import warnings
 from openpyxl import load_workbook
 import europattern
 
-__version__ = "1.00 51"
+__version__ = "1.00 52"
 
 DATA_ONLY = True
 
@@ -94,7 +94,7 @@ def xcel_reader(path, sheets=None, active=True, data_only=True):
     if active:
         ws_sel = [ws_active,]
     else:
-        ws_sel = [wbk.get_sheet_by_name(sheets[0])]
+        ws_sel = [wbk[sheets[0]]]
     assert suite["wb"], "Null!"
     suite["req-sheets"] = sheets
     suite["sheet-names"] = sheet_names
